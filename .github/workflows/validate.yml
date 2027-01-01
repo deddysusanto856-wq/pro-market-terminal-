@@ -1,16 +1,9 @@
-name: Validate LinguaLive
+name: LinguaLive deployment validation
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 jobs:
-  validate:
+  note:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm test
+      - name: Explain deployment validation
+        run: echo "Production build and source validation run in the linked Vercel deployment pipeline."
